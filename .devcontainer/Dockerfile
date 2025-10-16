@@ -19,6 +19,10 @@ ENV PATH=/opt/crashsdk/bin:${PATH}
 ENV ROOT=/etc/n64
 ENV N64_LIBGCCDIR=/opt/crashsdk/lib/gcc/mips64-elf/11.2.0
 
+ENV VCPKG_ROOT=/workspaces/vcpkg
+ENV VCPKG_DOWNLOADS=/workspaces/vcpkg/downloads/
+ENV PATH=${VCPKG_ROOT}:${PATH}
+
 RUN dpkg --add-architecture i386 && \
     apt-get update && \
     apt-get -y install build-essential git wget flex bison && \
@@ -39,4 +43,19 @@ RUN dpkg --add-architecture i386 && \
     apt-get -y install vadpcm-tools && \
     apt-get -y install n64-conv-tools && \
     apt-get -y install rsp-tools && \
-    apt-get -y install root-compatibility-environment
+    apt-get -y install root-compatibility-environment && \
+    apt-get -y install build-essential && \
+    apt-get -y install cmake && \
+    apt-get -y install cppcheck && \
+    apt-get -y install valgrind && \
+    apt-get -y install clang && \
+    apt-get -y install lldb && \
+    apt-get -y install llvm && \
+    apt-get -y install gdb && \
+    apt-get -y install tar && \
+    apt-get -y install curl && \
+    apt-get -y install zip && \
+    apt-get -y install unzip && \
+    apt-get -y install pkg-config && \
+    apt-get -y install bash-completion && \
+    apt-get -y install ninja-build

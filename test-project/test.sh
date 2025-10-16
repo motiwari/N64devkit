@@ -14,11 +14,11 @@ checkOSPackages "tools-for-vcpkg" tar curl zip unzip pkg-config bash-completion 
 VCPKG_UNSUPPORTED_ARM64_VERSION_CODENAMES="stretch bionic"
 if [ "$(dpkg --print-architecture)" = "amd64" ] || [[ ! "${VCPKG_UNSUPPORTED_ARM64_VERSION_CODENAMES}" = *"${VERSION_CODENAME}"* ]]; then
     check "VCPKG_ROOT" [ -d "${VCPKG_ROOT}" ]
-    check "VCPKG_DOWNLOAD" [ -d "${VCPKG_DOWNLOADS}" ]
+    check "VCPKG_DOWNLOADS" [ -d "${VCPKG_DOWNLOADS}" ]
     VCPKG_FORCE_SYSTEM_BINARIES=1 check "vcpkg-from-root" ${VCPKG_ROOT}/vcpkg --version
     VCPKG_FORCE_SYSTEM_BINARIES=1 check "vcpkg-from-bin" vcpkg --version
 fi 
-check "g++"  g++ -g main.cpp -o main.out
+check "g++"  g++ -g main.c -o main.out
 rm main.out
 mkdir -p build
 cd build
